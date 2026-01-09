@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head runat="server">
+        <title>GovPay Session Complete</title>
+        <meta http-equiv='Content-Security-Policy' content="default-src 'self'  https://*.ark.org https://*.arkansas.gov https://*.argovpay.com https://*.arcourts.gov https://*.arjustice.local; script-src 'unsafe-inline' 'unsafe-eval' 'self' www.google-analytics.com ajax.googleapis.com https://*.ark.org https://*.arkansas.gov https://*.argovpay.com https://*.arcourts.gov https://*.arjustice.local; style-src 'unsafe-inline' 'unsafe-eval' 'self' www.google-analytics.com ajax.googleapis.com https://*.ark.org https://*.arkansas.gov https://*.argovpay.com https://*.arcourts.gov https://*.arjustice.local;" />
+        <script type="text/javascript">
+            function closeGovPayWindow() {
+                setTimeout(function () { parent.window.location.href = "/info/iMIS/Store/StoreLayouts/Cart_Home.aspx"; }, 1000);
+                govPayRadWindow = parent.GetRadWindowManager();
+                govPayActiveWin = govPayRadWindow.getActiveWindow();
+                govPayActiveWin.Close();
+            }
+        </script>
+        <!-- 
+            This page is included in the GovPay project, but does not live within the application file structure. 
+            It MUST be deployed in the /info application folder in order to function properly. 
+            LPM 2020-04-09
+        -->
+    </head>
+    <body onload="closeGovPayWindow();">
+
+    </body>
+</html>
